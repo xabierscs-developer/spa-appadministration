@@ -1,0 +1,10 @@
+{
+  "specification": "../app-hub/platform/openapi.yaml",
+  "remote": {
+    "repository": "xabierscs-developer/app-hub",
+    "path": "platform/openapi.yaml",
+    "revision": null
+  },
+  "specSha256": "889294ae2f959e56f14632b6628be447136618b234864d9765783447cfa459a5",
+  "generatorVersion": "7.28.0"
+}

@@ -1,0 +1,64 @@
+# Plantilla procesada con envsubst al arrancar (API_UPSTREAM, NGINX_RESOLVER). Las variables de nginx ($uri...) no se tocan.
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+    client_max_body_size 64k;
+
+    include /etc/nginx/security-headers.conf;
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    # API de administración (REST + SSE). El upstream se resuelve en tiempo de petición.
+    location /api/ {
+        resolver ${NGINX_RESOLVER} valid=10s ipv6=off;
+        set $api_upstream ${API_UPSTREAM};
+        proxy_pass $api_upstream;
+
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $http_host;
+        proxy_set_header Origin $http_origin;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $http_host;
+
+        # SSE: sin buffering ni compresión y con lecturas largas (el servidor envía latidos cada 15 s).
+        proxy_buffering off;
+        proxy_cache off;
+        gzip off;
+        proxy_connect_timeout 5s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 1h;
+        add_header Cache-Control "no-store" always;
+        include /etc/nginx/security-headers.conf;
+    }
+
+    # Recursos con hash de contenido: caché inmutable de un año.
+    location /assets/ {
+        try_files $uri =404;
+        expires 1y;
+        add_header Cache-Control "public, immutable" always;
+        include /etc/nginx/security-headers.conf;
+    }
+
+    # index.html y ficheros sin hash: siempre revalidar.
+    location = /index.html {
+        add_header Cache-Control "no-cache" always;
+        include /etc/nginx/security-headers.conf;
+    }
+    location ~* ^/(favicon\.svg|theme-init\.js)$ {
+        add_header Cache-Control "no-cache" always;
+        include /etc/nginx/security-headers.conf;
+    }
+
+    # Rutas de la SPA (BrowserRouter / history API): fallback a index.html.
+    location / {
+        try_files $uri /index.html;
+    }
+}

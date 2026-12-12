@@ -1,0 +1,71 @@
+/* Tokens de diseño. Color en oklch; el tema claro/oscuro se resuelve con light-dark() + color-scheme. */
+@layer tokens, base, layout, components, utilities;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+    --bg: light-dark(oklch(97.8% 0.006 255), oklch(15.5% 0.02 258));
+    --surface: light-dark(oklch(100% 0 0), oklch(19.5% 0.022 258));
+    --surface-2: light-dark(oklch(96% 0.009 255), oklch(23.5% 0.024 258));
+    --surface-3: light-dark(oklch(93% 0.012 255), oklch(28% 0.026 258));
+    --line: light-dark(oklch(89% 0.012 255), oklch(30% 0.026 258));
+    --line-strong: light-dark(oklch(78% 0.018 255), oklch(42% 0.03 258));
+    --text: light-dark(oklch(23% 0.03 258), oklch(95.5% 0.008 255));
+    --muted: light-dark(oklch(46% 0.03 258), oklch(76% 0.02 255));
+
+    --accent: light-dark(oklch(50% 0.17 255), oklch(76% 0.12 240));
+    --accent-strong: light-dark(oklch(42% 0.17 255), oklch(84% 0.1 240));
+    --on-accent: light-dark(oklch(99% 0 0), oklch(18% 0.03 258));
+
+    --ok: light-dark(oklch(45% 0.13 155), oklch(80% 0.16 155));
+    --warn: light-dark(oklch(48% 0.12 70), oklch(84% 0.15 85));
+    --bad: light-dark(oklch(49% 0.19 25), oklch(78% 0.15 25));
+    --info: light-dark(oklch(48% 0.14 240), oklch(80% 0.11 235));
+    --pro: light-dark(oklch(45% 0.17 300), oklch(80% 0.12 300));
+    --pre: light-dark(oklch(48% 0.12 195), oklch(82% 0.11 195));
+
+    --ok-bg: color-mix(in oklch, var(--ok) 14%, var(--surface));
+    --warn-bg: color-mix(in oklch, var(--warn) 16%, var(--surface));
+    --bad-bg: color-mix(in oklch, var(--bad) 13%, var(--surface));
+    --info-bg: color-mix(in oklch, var(--info) 13%, var(--surface));
+    --accent-bg: color-mix(in oklch, var(--accent) 12%, var(--surface));
+    --hover: color-mix(in oklch, var(--text) 6%, transparent);
+    --scrim: color-mix(in oklch, oklch(10% 0.02 258) 55%, transparent);
+
+    --radius-s: 6px;
+    --radius: 10px;
+    --radius-l: 14px;
+    --shadow: 0 1px 2px color-mix(in oklch, black 12%, transparent), 0 8px 24px color-mix(in oklch, black 10%, transparent);
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+
+    --text-xs: 0.75rem;
+    --text-s: 0.8125rem;
+    --text-m: 0.9375rem;
+    --text-l: 1.125rem;
+    --text-xl: 1.5rem;
+
+    --target: 2.75rem; /* 44 px: objetivo táctil mínimo */
+    --sidebar: 15rem;
+    --focus: light-dark(oklch(50% 0.2 255), oklch(80% 0.14 240));
+
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --dur: 180ms;
+  }
+
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root { --dur: 0.01ms; }
+  }
+}
