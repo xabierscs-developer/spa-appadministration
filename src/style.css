@@ -1,0 +1,61 @@
+:root { font-family: "Segoe UI", system-ui, sans-serif; color: #172f39; background: #f5f6f2; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { height: 88px; padding: 0 6vw; border-bottom: 1px solid #dce1dc; display: flex; align-items: center; justify-content: space-between; background: #fff; }
+.brand { color: #172f39; font-size: 24px; font-weight: 750; text-decoration: none; letter-spacing: -1px; }
+.brand span { border-left: 1px solid #dce1dc; margin-left: 20px; padding-left: 20px; font-size: 14px; font-weight: 450; letter-spacing: 0; color: #60736c; }
+main { max-width: 1160px; margin: auto; padding: 64px 32px; }
+h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.15; font-weight: 650; letter-spacing: -1.6px; margin: 10px 0 24px; }
+h2 { font-size: 24px; font-weight: 650; margin: 0 0 12px; letter-spacing: -.5px; }
+p { line-height: 1.6; }
+.eyebrow { text-transform: uppercase; letter-spacing: 1.8px; font-size: 11px; font-weight: 700; color: #507264; margin: 0 0 12px; }
+.intro { color: #5c7069; font-size: 17px; }
+button, input { font: inherit; }
+button { cursor: pointer; border: 1px solid #d6dfd8; background: white; color: #23483c; border-radius: 7px; padding: 11px 18px; font-weight: 600; }
+button:hover { background: #edf3ee; }
+button:disabled { cursor: default; opacity: .48; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #92b8a3; outline-offset: 3px; }
+.primary { background: #214f40; color: white; border-color: #214f40; }
+.primary:hover { background: #153f30; }
+.quiet { background: transparent; }
+.danger { color: #993e30; border-color: #ddc7bf; }
+.danger:hover { background: #fbefeb; }
+.login { max-width: 550px; margin: 24px auto; }
+.login form { max-width: 390px; margin-top: 40px; }
+label { display: block; font-size: 14px; margin-bottom: 10px; font-weight: 600; }
+input { width: 100%; padding: 13px; border: 1px solid #c8d3ca; border-radius: 6px; background: #fff; }
+.login button { margin-top: 16px; width: 100%; }
+.error { color: #993e30; }
+.page-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.environments { display: flex; gap: 8px; margin: 20px 0 30px; border-bottom: 1px solid #d8dfd8; }
+.environment { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; padding: 18px 24px; }
+.environment span { font-weight: 400; color: #61766c; margin-left: 8px; }
+.environment.selected { border-color: #285a45; color: #285a45; background: #e8eee6; }
+.notice { min-height: 24px; color: #7d4939; }
+.app-card { background: white; border: 1px solid #dce3db; border-radius: 12px; padding: 32px; margin-bottom: 20px; }
+.card-heading { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
+.badge { font-size: 12px; border-radius: 20px; padding: 6px 12px; white-space: nowrap; background: #edf1ed; color: #5c7069; }
+.badge.running { background: #e3f2e7; color: #28643c; }
+.badge.degraded, .badge.unknown { background: #fbefdb; color: #805d20; }
+.services { display: flex; gap: 28px; padding: 24px 0; border-bottom: 1px solid #e8ece6; flex-wrap: wrap; }
+.service { font-size: 14px; color: #64766d; }
+.service strong { color: #294638; margin-right: 8px; font-weight: 600; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 24px; }
+.operation { margin-top: 24px; padding: 14px 18px; border-radius: 6px; background: #f0f4ee; font-size: 14px; }
+.operation.failed { color: #993e30; background: #fcf0eb; }
+.operation p { margin: 4px 0; }
+.updated { color: #7c8a80; font-size: 12px; text-align: right; }
+dialog { border: 1px solid #d5dfd6; border-radius: 12px; max-width: 480px; width: calc(100% - 32px); padding: 32px; color: #172f39; }
+dialog::backdrop { background: #172f3970; }
+.dialog-actions { margin-top: 28px; display: flex; justify-content: end; gap: 12px; }
+@media (max-width: 600px) {
+  header { height: 72px; padding: 0 20px; }
+  .brand { font-size: 21px; }
+  .brand span { display: none; }
+  main { padding: 36px 20px; }
+  .environment { padding: 15px 18px; }
+  .environment span { display: block; margin: 4px 0 0; font-size: 12px; }
+  .app-card { padding: 22px; }
+  .card-heading { flex-direction: column; gap: 6px; }
+  .actions button { flex: 1 1 40%; }
+}
