@@ -1,0 +1,12 @@
+.git
+.github
+.idea
+node_modules
+dist
+.cache
+test-results
+playwright-report
+.env
+.env.*
+*.log
+src/generated
