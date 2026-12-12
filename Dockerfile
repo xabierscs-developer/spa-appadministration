@@ -46,15 +46,16 @@ RUN npx tsc --noEmit && npx vitest run && npx vite build
 # ---- 3. Servidor estático endurecido ----------------------------------------------------------
 FROM nginxinc/nginx-unprivileged:stable-alpine
 ENV API_UPSTREAM=http://mic:8090 \
-    NGINX_RESOLVER=127.0.0.11
+    NGINX_RESOLVER=127.0.0.11 \
+    NGINX_ENVSUBST_OUTPUT_DIR=/tmp
 USER root
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY nginx/security-headers.conf /etc/nginx/security-headers.conf
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
-# Configuración con los valores por defecto ya renderizada: `nginx -t` funciona aunque se salte el entrypoint
-# (p. ej. --read-only --entrypoint nginx). Con el entrypoint por defecto se vuelve a renderizar con las variables reales.
-RUN envsubst '${API_UPSTREAM} ${NGINX_RESOLVER}' < /etc/nginx/templates/default.conf.template > /etc/nginx/conf.d/default.conf \
-    && chown -R 101:101 /etc/nginx/conf.d
+# El entrypoint renderiza la plantilla en /tmp (el compose de produccion usa read_only: true y /etc/nginx no es escribible);
+# conf.d/default.conf es un enlace a ese resultado. `nginx -t` se valida con el entrypoint:
+#   docker run --rm --read-only --tmpfs /tmp <imagen> nginx -t
+RUN rm -f /etc/nginx/conf.d/default.conf && ln -s /tmp/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /workspace/dist /usr/share/nginx/html
 USER 101:101
 EXPOSE 8080
