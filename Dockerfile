@@ -49,6 +49,7 @@ ENV API_UPSTREAM=http://mic:8090 \
     NGINX_RESOLVER=127.0.0.11 \
     NGINX_ENVSUBST_OUTPUT_DIR=/tmp
 USER root
+RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY nginx/security-headers.conf /etc/nginx/security-headers.conf
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
