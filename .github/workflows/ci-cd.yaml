@@ -58,7 +58,7 @@ jobs:
       - name: Build application image
         run: docker build --build-context contract=../app-hub/platform -t app-hub/spa-appadministration:ci .
       - name: nginx -t con FS de solo lectura
-        run: docker run --rm --read-only --tmpfs /tmp --entrypoint nginx app-hub/spa-appadministration:ci -t
+        run: docker run --rm --read-only --tmpfs /tmp app-hub/spa-appadministration:ci nginx -t
   quality:
     uses: xabierscs-developer/app-hub/.github/workflows/quality.yaml@develop
     permissions:
