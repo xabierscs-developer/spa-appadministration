@@ -42,6 +42,7 @@ test("objetivos táctiles de al menos 44 px en controles", async ({ page }) => {
 
 test("teclado: paleta Ctrl+K, atajos g+letra, ayuda y enlace de salto", async ({ page }) => {
   await login(page, "admin", "/");
+  await settle(page);
   await page.keyboard.press("Control+k");
   const palette = page.getByRole("dialog", { name: "Paleta de comandos" });
   await expect(palette).toBeVisible();
