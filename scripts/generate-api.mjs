@@ -21,7 +21,12 @@ const output = resolve(root, "src/generated/app-hub");
 await mkdir(cache, { recursive: true });
 
 async function download(url, target) {
-  const response = await fetch(url);
+  let response;
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    response = await fetch(url);
+    if (response.ok || ![429, 500, 502, 503, 504].includes(response.status)) break;
+    await new Promise((done) => setTimeout(done, attempt * 5000));
+  }
   if (!response.ok) throw new Error(`No se pudo descargar ${url} (${response.status})`);
   await writeFile(target, Buffer.from(await response.arrayBuffer()));
 }
