@@ -8,7 +8,7 @@
 # En ambos casos scripts/generate-api.mjs verifica la huella `specSha256` de api-contract.json y falla si no coincide.
 ARG CONTRACT_FROM=contract
 
-FROM alpine:3.20 AS contract-download
+FROM alpine:3.25 AS contract-download
 ARG CONTRACT_REPOSITORY=xabierscs-developer/app-hub
 ARG CONTRACT_REVISION=
 RUN apk add --no-cache ca-certificates
