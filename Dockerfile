@@ -44,7 +44,7 @@ COPY --from=api /workspace/src/generated src/generated
 RUN npx tsc --noEmit && npx vitest run && npx vite build
 
 # ---- 3. Servidor estático endurecido ----------------------------------------------------------
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24
 ENV API_UPSTREAM=http://mic:8090 \
     NGINX_RESOLVER=127.0.0.11 \
     NGINX_ENVSUBST_OUTPUT_DIR=/tmp
