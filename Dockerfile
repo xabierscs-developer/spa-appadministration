@@ -23,7 +23,7 @@ FROM ${CONTRACT_FROM} AS contract-source
 
 # ---- 1. Cliente de API tipado: unico paso que necesita Java ------------------------------------
 # OpenAPI Generator es un .jar; el JRE queda aislado en esta etapa y no llega a la imagen final.
-FROM node:22-bookworm-slim AS api
+FROM node:25-bookworm-slim AS api
 RUN apt-get update \
     && apt-get install -y --no-install-recommends default-jre-headless ca-certificates \
     && rm -rf /var/lib/apt/lists/*
@@ -34,7 +34,7 @@ COPY --from=contract-source openapi.yaml /contract/openapi.yaml
 RUN API_CONTRACT_FILE=/contract/openapi.yaml API_CONTRACT_STRICT=1 node scripts/generate-api.mjs
 
 # ---- 2. Verificacion y compilacion de la SPA ---------------------------------------------------
-FROM node:22-bookworm-slim AS build
+FROM node:25-bookworm-slim AS build
 WORKDIR /workspace
 COPY package.json package-lock.json ./
 RUN npm ci
